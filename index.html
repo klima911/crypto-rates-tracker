@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>稳定币利率追踪器</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-chart-line"></i> 稳定币利率追踪器</h1>
+                <p class="subtitle">实时监控以太坊和Solana链上USDT/USDC利率</p>
+            </div>
+            <div class="last-updated">
+                <span id="lastUpdate">最后更新: --</span>
+                <button id="refreshBtn" class="refresh-btn">
+                    <i class="fas fa-sync-alt"></i> 刷新
+                </button>
+            </div>
+        </header>
+
+        <div class="stats-grid">
+            <div class="stat-card ethereum">
+                <div class="card-header">
+                    <div class="chain-info">
+                        <i class="fab fa-ethereum"></i>
+                        <h2>以太坊 (ETH)</h2>
+                    </div>
+                    <div class="status-indicator online"></div>
+                </div>
+                
+                <div class="rates-container">
+                    <div class="rate-item">
+                        <div class="token-info">
+                            <img src="https://cryptologos.cc/logos/tether-usdt-logo.png" alt="USDT" class="token-icon">
+                            <span class="token-name">USDT</span>
+                        </div>
+                        <div class="rate-data">
+                            <div class="rate-value" id="eth-usdt-rate">--</div>
+                            <div class="rate-change" id="eth-usdt-change">--</div>
+                        </div>
+                    </div>
+                    
+                    <div class="rate-item">
+                        <div class="token-info">
+                            <img src="https://cryptologos.cc/logos/usd-coin-usdc-logo.png" alt="USDC" class="token-icon">
+                            <span class="token-name">USDC</span>
+                        </div>
+                        <div class="rate-data">
+                            <div class="rate-value" id="eth-usdc-rate">--</div>
+                            <div class="rate-change" id="eth-usdc-change">--</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stat-card solana">
+                <div class="card-header">
+                    <div class="chain-info">
+                        <i class="fas fa-bolt"></i>
+                        <h2>Solana (SOL)</h2>
+                    </div>
+                    <div class="status-indicator online"></div>
+                </div>
+                
+                <div class="rates-container">
+                    <div class="rate-item">
+                        <div class="token-info">
+                            <img src="https://cryptologos.cc/logos/tether-usdt-logo.png" alt="USDT" class="token-icon">
+                            <span class="token-name">USDT</span>
+                        </div>
+                        <div class="rate-data">
+                            <div class="rate-value" id="sol-usdt-rate">--</div>
+                            <div class="rate-change" id="sol-usdt-change">--</div>
+                        </div>
+                    </div>
+                    
+                    <div class="rate-item">
+                        <div class="token-info">
+                            <img src="https://cryptologos.cc/logos/usd-coin-usdc-logo.png" alt="USDC" class="token-icon">
+                            <span class="token-name">USDC</span>
+                        </div>
+                        <div class="rate-data">
+                            <div class="rate-value" id="sol-usdc-rate">--</div>
+                            <div class="rate-change" id="sol-usdc-change">--</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="chart-section">
+            <h3>历史利率趋势</h3>
+            <div class="chart-container">
+                <canvas id="rateChart"></canvas>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <div class="info-card">
+                <h4><i class="fas fa-info-circle"></i> 数据说明</h4>
+                <ul>
+                    <li>利率数据来自各大DeFi协议和借贷平台</li>
+                    <li>数据每30秒自动更新一次</li>
+                    <li>利率变化显示相对于上次更新的百分比变化</li>
+                    <li>绿色表示利率上升，红色表示利率下降</li>
+                </ul>
+            </div>
+            
+            <div class="info-card">
+                <h4><i class="fas fa-link"></i> 数据来源</h4>
+                <ul>
+                    <li>Compound Finance</li>
+                    <li>Aave Protocol</li>
+                    <li>Solana DeFi协议</li>
+                    <li>CoinGecko API</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html> 
